@@ -5,14 +5,16 @@ import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
 import { JwtStrategy } from './jwt.strategy';
 import { UsersModule } from '../users/users.module';
+import { MailModule } from '../mail/mail.module';
 
 @Module({
     imports: [
         UsersModule,
+        MailModule,
         ConfigModule,
         JwtModule.registerAsync({
-        imports: [ConfigModule],
-        inject: [ConfigService],
+            imports: [ConfigModule],
+            inject: [ConfigService],
             useFactory: (config: ConfigService): JwtModuleOptions => {
                 const secret = config.get<string>('JWT_SECRET');
                 if (!secret) {

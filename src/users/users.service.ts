@@ -1,62 +1,36 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import { CreateUserDto } from './dto/create-user.dto';
-import { UpdateUserDto } from './dto/update-user.dto';
-import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class UsersService {
     constructor(private prisma: PrismaService) {}
 
-    async create(createUserDto: CreateUserDto) {
-    const hashedPassword = await bcrypt.hash(createUserDto.password, 10);
-
-        const user = await this.prisma.user.create({
-            data: {
-                ...createUserDto,
-                password: hashedPassword,
-            },
-            select: {
-                id: true,
-                email: true,
-                name: true,
-                createdAt: true,
-
-            },
-        });
-
-        return {
-            message: 'Utilisateur créé avec succès',
-            data: user,
-        };
+    create(data: any) {
+        return this.prisma.user.create({ data });
     }
 
     findAll() {
-        return this.prisma.user.findMany();
+        return this.prisma.user.findMany({
+            select: { id: true, email: true, nom: true, prenom: true, createdAt: true },
+        });
     }
 
     findOne(id: number) {
         return this.prisma.user.findUnique({
-        where: { id },
+            where: { id },
+            select: { id: true, email: true, nom: true, prenom: true, createdAt: true },
         });
     }
 
     findByEmail(email: string) {
-        return this.prisma.user.findUnique({
-        where: { email },
-        });
+        return this.prisma.user.findUnique({ where: { email } });
     }
 
-    update(id: number, updateUserDto: UpdateUserDto) {
-        return this.prisma.user.update({
-        where: { id },
-        data: updateUserDto,
-        });
+    update(id: number, data: any) {
+        return this.prisma.user.update({ where: { id }, data });
     }
 
     remove(id: number) {
-        return this.prisma.user.delete({
-        where: { id },
-        });
+        return this.prisma.user.delete({ where: { id } });
     }
 }
