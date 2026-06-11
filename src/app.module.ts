@@ -10,7 +10,7 @@ import { ConfigModule } from '@nestjs/config';
         UsersModule, 
         PrismaModule,
         ConfigModule.forRoot({
-            isGlobal: true, // disponible partout sans réimporter
+            isGlobal: true, 
         }),
     ],
   controllers: [AppController],

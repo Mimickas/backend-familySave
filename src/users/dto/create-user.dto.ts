@@ -1,5 +1,5 @@
 import { Type } from 'class-transformer';
-import { IsEmail, IsString, IsNumber } from 'class-validator';
+import { IsEmail, IsString, IsNumber, IsNotEmpty, IsPhoneNumber } from 'class-validator';
 
 export class CreateUserDto {
   @IsEmail()
@@ -14,10 +14,10 @@ export class CreateUserDto {
   @IsString()
   prenom!: string;
 
-  @Type(() => Number)
-  @IsNumber()
-  numero!: number;
-
+  @IsNotEmpty({ message: 'Le numéro est requis' })
+  @IsPhoneNumber(undefined, { message: 'Numéro de téléphone invalide' })
+  numero!: string; 
+  
   @IsString()
   date_naissance!: string;
 }

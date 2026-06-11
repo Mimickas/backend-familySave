@@ -12,7 +12,10 @@ model User {
   password     String
   nom       String
   prenom       String
-  numero       Int
+  numero         String
   date_naissance String
+  isVerified     Boolean   @default(false)  // vérifié ou pas
+  verifyCode     String?                    // le code à 6 chiffres (haché)
+  codeExpiresAt  DateTime?
   createdAt DateTime @default(now())
 }
