@@ -3,9 +3,16 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { UsersModule } from './users/users.module';
 import { PrismaModule } from './prisma/prisma.module';
+import { ConfigModule } from '@nestjs/config';
 
 @Module({
-  imports: [UsersModule, PrismaModule],
+    imports: [
+        UsersModule, 
+        PrismaModule,
+        ConfigModule.forRoot({
+            isGlobal: true, // disponible partout sans réimporter
+        }),
+    ],
   controllers: [AppController],
   providers: [AppService],
 })

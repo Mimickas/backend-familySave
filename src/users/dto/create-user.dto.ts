@@ -1,3 +1,4 @@
+import { Type } from 'class-transformer';
 import { IsEmail, IsString, IsNumber } from 'class-validator';
 
 export class CreateUserDto {
@@ -13,6 +14,7 @@ export class CreateUserDto {
   @IsString()
   prenom!: string;
 
+  @Type(() => Number)
   @IsNumber()
   numero!: number;
 
