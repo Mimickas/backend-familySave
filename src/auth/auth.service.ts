@@ -65,7 +65,7 @@ export class AuthService {
 
         return {
             message: 'Code de vérification envoyé par email',
-            email: user.email,
+            data: { email: user.email },
         };
     }
 
@@ -145,26 +145,22 @@ export class AuthService {
 
     async login(email: string, password: string) {
         const user = (await this.usersService.findByEmail(email)) as DbUser | null;
-        if (!user) {
-            throw new UnauthorizedException('Email ou mot de passe incorrect');
-        }
+        if (!user) throw new UnauthorizedException('Email ou mot de passe incorrect');
 
         const isPasswordValid = await bcrypt.compare(password, user.password);
-        if (!isPasswordValid) {
-            throw new UnauthorizedException('Email ou mot de passe incorrect');
-        }
+        if (!isPasswordValid) throw new UnauthorizedException('Email ou mot de passe incorrect');
 
-        // Bloquer si email non vérifié
-        if (!user.isVerified) {
-            throw new UnauthorizedException(
-                'Vérifie ton email avant de te connecter',
-            );
-        }
+        if (!user.isVerified) throw new UnauthorizedException('Vérifie ton email avant de te connecter');
 
         const payload = { sub: user.id, email: user.email };
+        const access_token = await this.jwtService.signAsync(payload);
+
+        const { password: _, verifyCode: __, codeExpiresAt: ___, lastCodeSentAt: ____, ...safeUser } = user;
 
         return {
-            access_token: await this.jwtService.signAsync(payload),
-        };
+            message: 'Connexion réussie',
+            data: safeUser,
+            access_token, 
+        }
     }
 }

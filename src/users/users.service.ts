@@ -6,7 +6,8 @@ export class UsersService {
     constructor(private prisma: PrismaService) {}
 
     create(data: any) {
-        return this.prisma.user.create({ data });
+        const user = this.prisma.user.create({ data });
+        return user;
     }
 
     findAll() {
